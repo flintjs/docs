@@ -1,0 +1,128 @@
+---
+title: Installation
+description: Install Flint and set up your project.
+---
+
+## Requirements
+
+- Node.js 18 or higher
+- TypeScript 5 or higher
+- A Fluxer bot token
+
+## Installation
+
+Install the core package using your package manager of choice:
+
+<CodeGroup>
+```bash npm
+npm install @flint.js/core
+```
+```bash pnpm
+pnpm add @flint.js/core
+```
+```bash yarn
+yarn add @flint.js/core
+```
+</CodeGroup>
+
+## TypeScript setup
+
+While Flint might work with other `tsconfig.json` setups, this is the setup we recommend:
+```json tsconfig.json
+{
+    "compilerOptions": {
+        "composite": true,
+        "outDir": "dist",
+        "module": "nodenext",
+        "target": "esnext",
+        "moduleResolution": "nodenext",
+        "strict": true,
+        "skipLibCheck": true,
+        "allowSyntheticDefaultImports": true,
+        "types": ["node", "ms"]
+    },
+    "include": ["src/**/*"]
+}
+
+```
+
+## Environment variables
+
+Flint expects your bot token to be available as an environment variable. Create a `.env` file in the root of your project:
+```bash .env
+TOKEN=your-bot-token-here
+```
+
+Install `dotenv` to load it automatically:
+
+<CodeGroup>
+```bash npm
+npm install dotenv
+```
+```bash pnpm
+pnpm add dotenv
+```
+```bash yarn
+yarn add dotenv
+```
+</CodeGroup>
+
+Then import it at the top of your entry file:
+```ts
+import "dotenv/config"
+```
+
+## Config file
+
+You can also create a `config.ts` file in your `src` folder to provide other information such as bot owners, default values such as prefix, etc.
+<Note>
+    This is completely optional, you may use any method you like for storing configuration variables
+</Note>
+```ts src/config.ts
+export const config = {
+    prefix: "!",
+    owners: ["...", "..."]
+}
+```
+Usage:
+```ts src/index.ts
+import { FlintClient, FluxerClientOptions } from "@flint.js/core"
+import { config } from "./config.js"
+
+export class MyClient extends FlintClient {
+
+    // ...
+
+    constructor(options: FluxerClientOptions = {}) {
+        super({
+            owners: config.owners
+        }, { /* ... */ }
+
+        // ...
+    }
+}
+
+```
+
+## Optional packages
+
+<CardGroup cols={2}>
+    <Card title="@flint.js/logger" icon="terminal" href="../packages/logger/introduction">
+        Colored console logs for your bot.
+    </Card>
+    <Card title="@flint.js/i18n" icon="language" href="../packages/logger/introduction">
+        Internationalization support
+    </Card>
+    <Card title="@flint.js/utils" icon="wrench" href="../packages/logger/introduction">
+        Helpful utilities
+    </Card>
+    <Card title="@flint.js/providers" icon="database" href="../packages/providers/introduction">
+        Database providers
+    </Card>
+</CardGroup>
+
+## Next steps
+
+<Card title="Quick Start" icon="bolt" href="./quick-start">
+    Get a bot up and running in minutes.
+</Card>

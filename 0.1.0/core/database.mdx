@@ -1,0 +1,82 @@
+---
+title: Database
+description: How Flint's database and provider system works and how to configure it.
+---
+
+## Overview
+
+The Database is responsible for persistent storage such as guild configurations, schedules, etc.
+Providers allow you to BYOD (bring your own database) with popular providers such a Prisma, Mongoose (MongoDB) and more.
+
+All database providers are wrapped by the `Database` class from `@flint.js/providers` and share the same core behaviour.
+
+## Core providers
+
+These providers are provided internally by `@flint.js/core`
+
+| Provider | Persistent |
+| -------- | ---------- |
+| `MemoryProvider` | No |
+| `JSONProvider` | Yes |
+
+## External providers
+
+These external providers are provided by `@flint.js/providers`
+
+| Provider |
+| -------- |
+{/* | `PrismaProvider` |
+| `MongooseProvider` | */}
+
+External providers will come at a later date.
+
+## Creating a database
+
+All databases follow the same pattern, instantiate the provider within the Database wrapper class:
+```ts
+import { Database } from "@flint.js/providers"
+import { JSONProvider } from "@flint.js/core"
+
+export class MyClient extends FlintClient {
+
+    db: Database
+
+    constructor(/*...*/)
+
+    this.db = new Database(
+        new JSONProvider({
+            file: "./db.json"
+        })
+    )
+
+    public override async login(token: string) {
+        await this.db.init()
+        return await super.login(token)
+    }
+}
+
+const client = new MyClient()
+await client.login(process.env.TOKEN as string)
+```
+
+## Provider options
+
+Most providers will offer different configuration options
+
+### JSONProvider options
+
+| Option | Type | Default | Description |
+| ------ | ---- | ------- | ----------- |
+| `file` | `string` | - | The file where your json database will be stored |
+| `saveDelay` | `number` | `100` | The debounce duration when saving settings |
+
+## Initiating your database
+
+Call `init()` inside your client's `login()` override. Load order matters. Database should be loaded first:
+```ts
+override async login(token: string) {
+    await this.db.init()
+    // ...
+    return super.login(token)
+}
+```

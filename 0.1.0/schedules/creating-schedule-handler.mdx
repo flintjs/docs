@@ -1,0 +1,67 @@
+---
+title: Creating Handler
+description: How to create the ScheduleHandler and how to configure it.
+---
+
+## Overview
+
+Just like the other handlers, the `ScheduleHandler` takes in some options such as directory where it loads your schedules from.
+
+## Creating the handler
+
+The schedule handler follows the same pattern as the rest, however it is a generic so you need to create an Interface of all your custom schedules:
+
+```ts src/types.ts
+export interface Schedules {
+    reminder: {
+        messageId: string
+        userId: string
+        guildId: string
+        channelId: string
+        reminder: string
+    }
+}
+```
+
+And then pass your Schedules to the ScheduleHandler
+
+```ts src/index.ts
+import { FlintClient, ScheduleHandler, JSONProvider } from "@flint.js/core"
+import type { Schedules } from "./types/index.js"
+
+export class ExampleBotClient extends FlintClient {
+
+    scheduleHandler: ScheduleHandler<Schedules>
+
+    this.scheduleHandler = new ScheduleHandler<Schedules>(this, {
+        directory: "./src/schedules",
+        provider: new JSONProvider({  // optional
+            file: "./db.json"
+        })
+        tickInterval: 1000            // optional
+        defaultMissedBehaviour: "run" // optional
+    })
+
+    // ...
+
+    public override async login(token: string) {
+        await this.scheduleHandler.loadAll()
+        //...
+        return await super.login(token)
+    }
+}
+```
+
+## ScheduleHandler options
+
+| Option | Type | Default | Description |
+|---|---|---|---|
+| `provider` | `BaseProvider` | `JSONProvider` | The database provider to use when storing scheduled tasks |
+| `tickInterval` | `number` | `1000` | How often the scheduler should check for task expiry |
+| `defaultMissedBehaviour` | `"run" \| "skip"` | `"run"` | How should the scheduler handle missed tasks (i.e. bot was offline when a task expired) |
+
+## Next steps
+
+<Card title="Defining Schedules" icon="clock" href="./defining-schedules">
+    Learn how define a new schedule.
+</Card>

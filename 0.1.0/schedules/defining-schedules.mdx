@@ -1,0 +1,129 @@
+---
+title: Defining Schedules
+description: How to define schedules that will be executed when a task is completed.
+---
+
+## Overview
+
+Schedules let you start tasks that complete after a given time. Each schedule file handles a single task.
+
+## Defining a Schedule
+
+You can define a schedule by extending the `Schedule` class from `@flint.js/core`:
+```ts src/schedule/Reminder.ts
+import { Schedule, ScheduledTask } from "@flint.js/core"
+import type { ExampleBotClient } from "../index.js"
+import type { Schedules } from "../types/index.js"
+import { TextChannel } from "@fluxerjs/core"
+import ms from "ms"
+
+export default class Reminder extends Schedule<Schedules["reminder"]> {
+
+    constructor() {
+        super("reminder")
+    }
+
+    async run(client: ExampleBotClient, task: ScheduledTask<Schedules["reminder"]>) {
+
+        const guild = client.guilds.get(task.data.guildId)
+        if (!guild) return
+
+        const member = await guild?.fetchMember(task.data.userId).catch(() => null)
+        if (!member) return
+
+        const channel = guild.channels.get(task.data.channelId) as TextChannel | undefined
+        if (!channel) return
+
+        const message = await channel.messages.fetch(task.data.messageId).catch(() => null)
+        const reminder = `You asked me \`${ms(Date.now() - new Date(task.createdAt).getTime(), { long: true })}\` ago to remind you: ${task.data.reminder}`
+
+        if (message) {
+            await message.reply({ content: reminder })
+            return
+        } else {
+            await channel.send({ content: `<@${task.data.userId}> ` + reminder })
+            return
+        }
+
+    }
+}
+```
+
+Each schedule file should have a default export  that extends the `Schedule` class which has a name set in the `super` method and a `run` function.
+
+## Schedule options
+
+| Option | Type | Required | Description |
+|---|---|---|---|
+| `name` | `string` | Yes | A unique name for the schedule |
+
+## Typing the client
+
+Just like commands, by default, `client` in `run` is typed as `FlintClient`. If your client extends `FlintClient` with custom properties or handlers, annotate `client` directly in `run`:
+```ts src/schedule/Reminder.ts
+import type { Schedules } from "../types/index.js"
+import { ExampleBotClient } from "../index.js"
+import { Schedule } from "@flint.js/core"
+
+export default class Reminder extends Schedule<Schedules["reminder"]> {
+
+    constructor() {
+        super("reminder")
+    }
+
+    async run(client: ExampleBotClient, /*...*/) {
+        // client is now typed as MyClient
+    }
+}
+```
+
+Only `client` needs to be annotated, all other parameters are inferred automatically.
+
+<Tip>
+    If most of your commands need access to custom client properties, consider creating a barrel export for your client type so you don't have to navigate to a specific path each time.
+</Tip>
+
+## Typing the task data
+
+To get all the correct types from your task, you will need to import your `Schedules` Interface and pass it to the generic `Schedule` class
+
+```ts src/schedule/Reminder.ts
+import type { Schedules } from "../types/index.js"
+import { Schedule } from "@flint.js/core"
+
+export default class Reminder extends Schedule<Schedules["reminder"]> {
+    /*...*/
+}
+```
+
+and then annotate the `task` argument in the `run` function as `ScheduledTask` generic with your interface to get full types of your schedule
+
+```ts src/schedule/Reminder.ts
+import { Schedule, ScheduledTask } from "@flint.js/core"
+import type { Schedules } from "../types/index.js"
+import { ExampleBotClient } from "../index.js"
+
+export default class Reminder extends Schedule<Schedules["reminder"]> {
+    constructor() {
+        super("reminder")
+    }
+
+    async run(client: ExampleBotClient, task: ScheduledTask<Schedules["reminder"]>) {
+        // task is now fully typed and has all the data your task is given
+        {
+            messageId: "...",
+            userId: "...",
+            guildId: "...",
+            channelId: "...",
+            reminder: "Refactor my bot using @flint.js",
+        }
+    }
+}
+```
+
+
+## Next step
+
+<Card title="Creating Tasks" icon="clock" href="./creating-tasks">
+    Learn how to create new tasks for a schedule.
+</Card>

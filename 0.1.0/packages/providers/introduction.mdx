@@ -1,0 +1,40 @@
+---
+title: Database
+description: How Flint's database and provider system works and how to configure it.
+---
+
+## Overview
+
+The Database is responsible for persistent storage such as guild configurations, schedules, etc.
+Providers allow you to BYOD (bring your own database) with popular providers such a Prisma, Mongoose (MongoDB) and more.
+
+All database providers are wrapped by the `Database` class exported from this package and share the same core behaviour.
+
+## Creating a database
+
+All databases follow the same pattern, instantiate the provider within the Database wrapper class:
+```ts
+import { Database } from "@flint.js/providers"
+import { JSONProvider } from "@flint.js/core"
+
+export class MyClient extends FlintClient {
+
+    db: Database
+
+    constructor(/*...*/)
+
+    this.db = new Database(
+        new JSONProvider({
+            file: "./db.json"
+        })
+    )
+
+    public override async login(token: string) {
+        await this.db.init()
+        return await super.login(token)
+    }
+}
+
+const client = new MyClient()
+await client.login(process.env.TOKEN as string)
+```

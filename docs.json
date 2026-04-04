@@ -25,80 +25,102 @@
         }
     },
     "navigation": {
-        "tabs": [
+        "versions": [
             {
-                "tab": "Documentation",
-                "groups": [
+                "version": "0.1.0",
+                "tag": "Unreleased",
+                "tabs": [
                     {
-                        "group": "Getting Started",
-                        "pages": [
-                            "getting-started/introduction",
-                            "getting-started/installation",
-                            "getting-started/quick-start"
+                        "tab": "Documentation",
+                        "groups": [
+                            {
+                                "group": "Getting Started",
+                                "pages": [
+                                    "0.1.0/getting-started/introduction",
+                                    "0.1.0/getting-started/installation",
+                                    "0.1.0/getting-started/quick-start"
+                                ]
+                            },
+                            {
+                                "group": "Core",
+                                "pages": [
+                                    "0.1.0/core/client",
+                                    "0.1.0/core/handlers",
+                                    "0.1.0/core/database"
+                                ]
+                            },
+                            {
+                                "group": "Commands",
+                                "pages": [
+                                    "0.1.0/commands/defining-commands",
+                                    "0.1.0/commands/arguments",
+                                    "0.1.0/commands/class-based"
+                                ]
+                            },
+                            {
+                                "group": "Schedules",
+                                "pages": [
+                                    "0.1.0/schedules/creating-schedule-handler",
+                                    "0.1.0/schedules/defining-schedules",
+                                    "0.1.0/schedules/creating-tasks"
+                                ]
+                            },
+                            {
+                                "group": "Listeners",
+                                "pages": [
+                                    "0.1.0/listeners/defining-listeners",
+                                    "0.1.0/listeners/class-based"
+                                ]
+                            },
+                            {
+                                "group": "Inhibitors",
+                                "pages": [
+                                    "0.1.0/inhibitors/introduction",
+                                    "0.1.0/inhibitors/built-in",
+                                    "0.1.0/inhibitors/custom"
+                                ]
+                            },
+                            {
+                                "group": "Monitors",
+                                "pages": [
+                                    "0.1.0/monitors/introduction",
+                                    "0.1.0/monitors/built-in",
+                                    "0.1.0/monitors/custom"
+                                ]
+                            }
                         ]
                     },
                     {
-                        "group": "Core",
-                        "pages": [
-                            "core/client",
-                            "core/handlers"
-                        ]
-                    },
-                    {
-                        "group": "Commands",
-                        "pages": [
-                            "commands/defining-commands",
-                            "commands/arguments",
-                            "commands/class-based"
-                        ]
-                    },
-                    {
-                        "group": "Listeners",
-                        "pages": [
-                            "listeners/defining-listeners",
-                            "listeners/class-based"
-                        ]
-                    },
-                    {
-                        "group": "Inhibitors",
-                        "pages": [
-                            "inhibitors/introduction",
-                            "inhibitors/built-in",
-                            "inhibitors/custom"
-                        ]
-                    },
-                    {
-                        "group": "Monitors",
-                        "pages": [
-                            "monitors/introduction",
-                            "monitors/built-in",
-                            "monitors/custom"
-                        ]
-                    }
-                ]
-            },
-            {
-                "tab": "Packages",
-                "groups": [
-                    {
-                        "group": "@flint.js/logger",
-                        "pages": [
-                            "packages/logger/introduction",
-                            "packages/logger/colors"
-                        ]
-                    },
-                    {
-                        "group": "@flint.js/i18n",
-                        "pages": [
-                            "packages/i18n/introduction",
-                            "packages/i18n/creating-a-language"
-                        ]
-                    },
-                    {
-                        "group": "@flint.js/utils",
-                        "pages": [
-                            "packages/utils/introduction",
-                            "packages/utils/stopwatch"
+                        "tab": "Packages",
+                        "groups": [
+                            {
+                                "group": "@flint.js/logger",
+                                "pages": [
+                                    "0.1.0/packages/logger/introduction",
+                                    "0.1.0/packages/logger/colors"
+                                ]
+                            },
+                            {
+                                "group": "@flint.js/i18n",
+                                "pages": [
+                                    "0.1.0/packages/i18n/introduction",
+                                    "0.1.0/packages/i18n/creating-a-language"
+                                ]
+                            },
+                            {
+                                "group": "@flint.js/providers",
+                                "pages": [
+                                    "0.1.0/packages/providers/introduction",
+                                    "0.1.0/packages/providers/prisma-provider"
+                                ]
+                            },
+                            {
+                                "group": "@flint.js/utils",
+                                "pages": [
+                                    "0.1.0/packages/utils/introduction",
+                                    "0.1.0/packages/utils/stopwatch"
+                                ]
+                            }
                         ]
                     }
                 ]
@@ -110,11 +132,6 @@
                     "anchor": "GitHub",
                     "href": "https://github.com/flintjs/core",
                     "icon": "github"
-                },
-                {
-                    "anchor": "Packages",
-                    "href": "/packages",
-                    "icon": "globe"
                 }
             ]
         }
